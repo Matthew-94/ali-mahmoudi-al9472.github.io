@@ -1,0 +1,116 @@
+site_name: Ali Mahmoudi
+site_url: https://YOUR_GITHUB_USERNAME.github.io/
+site_description: >-
+  Ali Mahmoudi, PhD Candidate in Industrial Engineering at Dalhousie University.
+  Research in bi-level optimization, MILP, evolutionary game theory, and supply chain logistics.
+site_author: Ali Mahmoudi
+repo_url: https://github.com/YOUR_GITHUB_USERNAME/YOUR_GITHUB_USERNAME.github.io
+repo_name: GitHub
+edit_uri: ""                      # hides the "edit this page" pencil for visitors
+copyright: Copyright &copy; 2026 Ali Mahmoudi
+
+theme:
+  name: material
+  language: en
+  favicon: assets/favicon.png
+  font:
+    text: Source Sans 3
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue grey
+      accent: light blue
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.footer
+    - navigation.instant
+    - navigation.instant.progress
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+  icon:
+    repo: fontawesome/brands/github
+
+nav:
+  - Home: index.md
+  - Publications: publications.md
+  - Teaching: teaching.md
+  - Projects & Code: projects.md
+  - CV: cv.pdf
+  # - Research Group: research-group.md   # <- uncomment when you start your lab
+
+# Page stays built and reachable by URL, but silences the "not in nav" notice
+not_in_nav: |
+  /research-group.md
+
+plugins:
+  - search
+  - minify:
+      minify_html: true
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+extra:
+  social:
+    - icon: fontawesome/brands/google-scholar
+      link: https://scholar.google.com/citations?user=EpEnxlMAAAAJ&hl=en
+      name: Google Scholar
+    - icon: fontawesome/brands/orcid
+      link: https://orcid.org/YOUR-ORCID
+      name: ORCID
+    - icon: fontawesome/brands/researchgate
+      link: https://www.researchgate.net/profile/Ali-Mahmoudi-10?ev=hdr_xprf
+      name: ResearchGate
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/ali-mahmoudi-al9472
+      name: LinkedIn
+    - icon: fontawesome/brands/github
+      link: https://github.com/Matthew-94
+      name: GitHub
+    - icon: fontawesome/solid/envelope
+      link: mailto:Ali.Mahmoudi@dal.ca
+      name: Email

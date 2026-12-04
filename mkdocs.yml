@@ -1,10 +1,10 @@
-site_name: Ali Mahmoudi
-site_url: https://YOUR_GITHUB_USERNAME.github.io/
+site_name: Dr. Ali Mahmoudi
+site_url: https://Matthew-94.github.io/ali-mahmoudi-al9472.github.io/
 site_description: >-
-  Ali Mahmoudi, PhD Candidate in Industrial Engineering at Dalhousie University.
-  Research in bi-level optimization, MILP, evolutionary game theory, and supply chain logistics.
+  Dr. Ali Mahmoudi, Ph.D. in Industrial Engineering at Dalhousie University.
+  Research in optimization, game theory, transportation, bi-level optimization, MILP, evolutionary game theory, and supply chain logistics.
 site_author: Ali Mahmoudi
-repo_url: https://github.com/YOUR_GITHUB_USERNAME/YOUR_GITHUB_USERNAME.github.io
+repo_url: https://github.com/Matthew-94/ali-mahmoudi-al9472.github.io
 repo_name: GitHub
 edit_uri: ""                      # hides the "edit this page" pencil for visitors
 copyright: Copyright &copy; 2026 Ali Mahmoudi
@@ -13,20 +13,23 @@ theme:
   name: material
   language: en
   favicon: assets/favicon.png
+  icon:
+    logo: material/compass-rose
+    repo: fontawesome/brands/github
   font:
     text: Source Sans 3
     code: JetBrains Mono
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: indigo
-      accent: blue
+      primary: custom
+      accent: light blue
       toggle:
         icon: material/weather-night
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: blue grey
+      primary: custom
       accent: light blue
       toggle:
         icon: material/weather-sunny
@@ -43,20 +46,20 @@ theme:
     - search.highlight
     - content.code.copy
     - content.code.annotate
-  icon:
-    repo: fontawesome/brands/github
 
 nav:
   - Home: index.md
   - Publications: publications.md
   - Teaching: teaching.md
-  - Projects & Code: projects.md
+  #- Projects & Code: projects.md
   - CV: cv.pdf
   # - Research Group: research-group.md   # <- uncomment when you start your lab
 
 # Page stays built and reachable by URL, but silences the "not in nav" notice
 not_in_nav: |
   /research-group.md
+  /projects.md
+
 
 plugins:
   - search
@@ -112,5 +115,5 @@ extra:
       link: https://github.com/Matthew-94
       name: GitHub
     - icon: fontawesome/solid/envelope
-      link: mailto:Ali.Mahmoudi@dal.ca
+      link: mailto:Ali.mahmoudi@dal.ca
       name: Email

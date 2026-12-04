@@ -1,29 +1,359 @@
-:root {
-  --md-text-font: "Source Sans 3", system-ui, sans-serif;
+/* =========================================================
+   ۱. پالت رنگی اختصاصی مدرن (Deep Academic Navy & Slate)
+   ========================================================= */
+:root,
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color: #0f172a;
+  --md-primary-fg-color--light: #1e293b;
+  --md-primary-fg-color--dark: #020617;
+  --md-accent-fg-color: #0284c7;
 }
 
-/* Readable line length */
-.md-content__inner { max-width: 46rem; }
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #0b1120;
+  --md-primary-fg-color--light: #1e293b;
+  --md-primary-fg-color--dark: #020617;
+  --md-accent-fg-color: #38bdf8;
+}
 
-/* Profile photo */
+/* =========================================================
+   ۲. رفع تکرار عنوان در نوار بالا (فقط اسم شما نمایش داده شود)
+   ========================================================= */
+.md-header__title .md-header__topic:nth-child(2) {
+  display: none !important;
+}
+
+.md-header__title[data-md-state="active"] .md-header__topic:first-child {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.md-header__topic:first-child .md-ellipsis {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* =========================================================
+   ۳. نوار هدر و تب‌های ناوبری با گرادینت لوکس و افکت شیشه‌ای
+   ========================================================= */
+.md-header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0f2942 100%) !important;
+  box-shadow: 0 4px 20px rgba(2, 6, 23, 0.18);
+}
+
+.md-tabs {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0f2942 100%) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+}
+
+.md-header__button.md-logo svg {
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.md-header__button.md-logo:hover svg {
+  transform: rotate(30deg) scale(1.1);
+}
+
+.md-tabs__item {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.md-tabs__link {
+  position: relative;
+  font-weight: 500;
+  opacity: 0.82 !important;
+  padding: 0.38rem 0.9rem;
+  border-radius: 8px;
+  transition: opacity 0.25s ease, background-color 0.25s ease, transform 0.2s ease !important;
+}
+
+.md-tabs__link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 0;
+  height: 2px;
+  background: #38bdf8;
+  border-radius: 2px;
+  transform: translateX(-50%);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.md-tabs__link:hover {
+  opacity: 1 !important;
+  background-color: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.md-tabs__link:hover::after {
+  width: 65%;
+}
+
+.md-tabs__item--active .md-tabs__link {
+  opacity: 1 !important;
+  font-weight: 600;
+  background-color: rgba(56, 189, 248, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+}
+
+.md-tabs__item--active .md-tabs__link::after {
+  width: 70%;
+}
+
+.md-search__form {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px !important;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.md-search__form:hover {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+/* =========================================================
+   ۴. انیمیشن ورود نرم صفحه و باکس هیرو پروفایل (Hero Card)
+   ========================================================= */
+@keyframes fadeUpSmooth {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.md-content__inner {
+  animation: fadeUpSmooth 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-profile {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+  padding: 2rem 2.2rem;
+  margin-top: 0.4rem;
+  margin-bottom: 2rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.03) 0%, rgba(2, 132, 199, 0.06) 100%);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+[data-md-color-scheme="slate"] .hero-profile {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.55) 0%, rgba(14, 165, 233, 0.08) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
 .profile-photo {
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
+  flex-shrink: 0;
+  width: 170px;
+  height: 170px;
   object-fit: cover;
-  float: right;
-  margin: 0 0 1rem 1.5rem;
-  border: 3px solid var(--md-primary-fg-color);
+  border-radius: 50%;
+  border: 3px solid var(--md-accent-fg-color);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  margin: 0;
 }
-@media (max-width: 600px) {
-  .profile-photo { float: none; display: block; margin: 0 auto 1rem; }
+
+.profile-photo:hover {
+  transform: scale(1.04) translateY(-3px);
+  box-shadow: 0 18px 36px rgba(2, 132, 199, 0.25);
 }
 
-/* Publication entries */
-.pub { margin-bottom: 1.2rem; padding-left: .8rem; border-left: 3px solid var(--md-primary-fg-color); }
-.pub .me { font-weight: 700; }
+.hero-details {
+  flex: 1;
+  min-width: 0;
+}
 
-/* Visible focus for keyboard users (accessibility) */
-a:focus-visible, button:focus-visible { outline: 3px solid var(--md-accent-fg-color); outline-offset: 2px; }
+.hero-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--md-accent-fg-color);
+  background: rgba(2, 132, 199, 0.1);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.55rem;
+}
 
-@media print { .md-header, .md-tabs, .md-footer { display: none; } }
+.hero-name {
+  margin: 0 0 0.35rem 0 !important;
+  font-size: 2.1rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.hero-tagline {
+  margin: 0 0 0.3rem 0 !important;
+  font-size: 0.98rem;
+}
+
+.hero-affiliation {
+  margin: 0 0 1.15rem 0 !important;
+  opacity: 0.8;
+  font-size: 0.92rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.hero-actions .md-button {
+  margin: 0 !important;
+  border-radius: 10px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: transform 0.22s ease, box-shadow 0.22s ease !important;
+}
+
+.hero-actions .md-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(2, 132, 199, 0.2);
+}
+
+.hero-actions .md-button svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: currentColor;
+}
+
+@media (max-width: 720px) {
+  .hero-profile {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+    gap: 1.2rem;
+  }
+  .profile-photo {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+/* =========================================================
+   ۵. تیترهای بخش‌ها با نشانگر مدرن + تایم‌لاین اخبار + کارت‌ها
+   ========================================================= */
+.md-typeset h2 {
+  position: relative;
+  padding-left: 0.85rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-top: 2.2rem;
+}
+
+.md-typeset h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.18em;
+  bottom: 0.18em;
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--md-accent-fg-color), var(--md-primary-fg-color));
+}
+
+/* تگ‌های Research Interests */
+.interest-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.9rem 0 1.6rem 0;
+}
+
+.interest-tag {
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  background: rgba(2, 132, 199, 0.07);
+  border: 1px solid rgba(2, 132, 199, 0.22);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.interest-tag:hover {
+  transform: translateY(-2px);
+  background: var(--md-accent-fg-color);
+  color: #ffffff;
+  border-color: var(--md-accent-fg-color);
+  box-shadow: 0 6px 14px rgba(2, 132, 199, 0.22);
+}
+
+/* کارت‌های Current Status و Teaching */
+.md-typeset .grid.cards > ul > li {
+  border-radius: 14px;
+  border: 1px solid rgba(128, 128, 128, 0.18);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.md-typeset .grid.cards > ul > li:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+  border-color: var(--md-accent-fg-color);
+}
+
+/* کارت‌های انتشارات (.pub) */
+.pub {
+  padding: 1.05rem 1.3rem;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(128, 128, 128, 0.16);
+  border-left: 4px solid var(--md-accent-fg-color);
+  background: rgba(128, 128, 128, 0.03);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.pub:hover {
+  transform: translateX(4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  border-left-color: var(--md-primary-fg-color);
+}
+
+.pub p {
+  margin: 0.2rem 0 !important;
+  line-height: 1.55;
+}
+
+/* جداول تمیز */
+.md-typeset table:not([class]) {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(128, 128, 128, 0.18);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.md-typeset table:not([class]) thead th {
+  background-color: rgba(15, 23, 42, 0.06);
+  font-weight: 600;
+}
+
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) thead th {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.md-typeset table:not([class]) tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+  background-color: rgba(2, 132, 199, 0.06);
+}
+
+/* پس‌زمینه لطیف صفحه */
+[data-md-color-scheme="default"] .md-main {
+  background: radial-gradient(circle at top right, rgba(2, 132, 199, 0.05), transparent 45%),
+              radial-gradient(circle at bottom left, rgba(15, 23, 42, 0.035), transparent 45%);
+}

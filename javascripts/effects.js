@@ -62,7 +62,7 @@
 
   function reveal() {
     if (reduce || !("IntersectionObserver" in window)) return;
-    var els = document.querySelectorAll(".md-typeset .grid.cards > ul > li, .md-typeset .pub, .md-typeset table:not([class]), .md-typeset .timeline li, .md-typeset .area, .md-typeset .stats");
+    var els = document.querySelectorAll(".md-typeset .grid.cards > ul > li, .md-typeset .pub, .md-typeset table:not([class]), .md-typeset .timeline li, .md-typeset .area, .md-typeset .stat");
     document.documentElement.classList.add("rv-on");
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("rv-in"); io.unobserve(e.target); } });
@@ -78,7 +78,7 @@
 
   function tilt() {
     if (reduce || !finePointer) return;
-    document.querySelectorAll(".md-typeset .area, .md-typeset .grid.cards > ul > li").forEach(function (el) {
+    document.querySelectorAll(".md-typeset .area, .md-typeset .stat, .md-typeset .grid.cards > ul > li").forEach(function (el) {
       el.classList.add("tilt");
       el.addEventListener("pointermove", function (e) {
         var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;

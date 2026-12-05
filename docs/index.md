@@ -4,22 +4,35 @@ hide:
   - navigation
 ---
 
-<div class="hero-profile">
-  <img src="assets/images/profile.jpg" alt="Portrait of Ali Mahmoudi" class="profile-photo">
-  <div class="hero-details">
-    <span class="hero-badge">Industrial Engineering • Operations Research</span>
-    <h1 class="hero-name">Dr. Ali Mahmoudi</h1>
-    <p class="hero-tagline"><strong>Ph.D. in Industrial Engineering</strong> | <strong>Optimization &amp; Game Theory</strong> | <strong>Sustainable Transportation</strong></p>
-    <p class="hero-affiliation">Dalhousie University, Halifax, Nova Scotia, Canada</p>
-    <div class="hero-actions">
-      <a href="cv.pdf" class="md-button md-button--primary"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H13V3.5zM8 13h8v1.5H8V13zm0 3h8v1.5H8V16zm0-6h3v1.5H8V10z"/></svg></span> Curriculum Vitae</a>
-      <a href="mailto:Ali.mahmoudi@dal.ca" class="md-button"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></span> Get in Touch</a>
-    </div>
-  </div>
+<div class="hero" markdown>
+<div class="hero__canvas" data-hero-canvas aria-hidden="true"></div>
+<div class="hero__inner" markdown>
+<div class="hero__photo" markdown>
+<img src="assets/images/profile.jpg" alt="Portrait of Ali Mahmoudi">
+</div>
+<div class="hero__text" markdown>
+
+:material-school-outline: Industrial Engineering · Operations Research
+{ .hero__badge }
+
+# Ali Mahmoudi, Ph.D. { .hero__name }
+
+<p class="hero__line">I build optimization and game-theory models for <span class="roles" data-roles="bi-level optimization|machine learning and AI|evolutionary game theory|sustainable transportation|supply chain logistics">bi-level optimization</span></p>
+<p class="hero__line hero__line--muted">Dalhousie University, Halifax, Nova Scotia, Canada</p>
+
+<div class="hero__actions" markdown>
+[:material-file-document-outline: Curriculum Vitae](cv.pdf){ .md-button .md-button--primary }
+[:material-email-outline: Get in Touch](mailto:Ali.mahmoudi@dal.ca){ .md-button }
 </div>
 
+</div>
+</div>
+</div>
 
----
+<div class="stats">
+  <div class="stat"><span class="stat__n" data-count="9">9</span><span class="stat__l">Peer-reviewed papers</span></div>
+  <div class="stat"><span class="stat__n" data-count="7">7</span><span class="stat__l">Conference talks</span></div>
+</div>
 
 I recently earned my Ph.D. in Industrial Engineering from Dalhousie University, building on an academic foundation that combines a B.Sc. in Computer Science and an M.Sc. in Industrial Engineering. My interdisciplinary background bridges algorithmic computing, mathematical modeling, and decision science to solve complex, large-scale real-world problems.
 
@@ -29,13 +42,56 @@ I am advancing this research agenda toward postdoctoral work and a long-term aca
 
 ## Research Interests
 
-<div class="interest-tags">
-  <span class="interest-tag">Operations Research</span>
-  <span class="interest-tag">Bi-level (Stackelberg) Optimization</span>
-  <span class="interest-tag">Mixed-Integer Linear Programming (MILP)</span>
-  <span class="interest-tag">Evolutionary Game Theory</span>
-  <span class="interest-tag">Sustainable Transportation</span>
-  <span class="interest-tag">Supply Chain Logistics</span>
+<div class="areas" markdown>
+
+<div class="area" markdown>
+:material-graph-outline:{ .area__icon }
+
+**Bi-level (Stackelberg) optimization**
+
+Leader–follower models of policy makers and operators.
+</div>
+
+<div class="area" markdown>
+:material-function-variant:{ .area__icon }
+
+**Mixed-integer linear programming**
+
+Exact formulations solved on a real network of 78 routes and 368 buses.
+</div>
+
+<div class="area" markdown>
+:material-chess-knight:{ .area__icon }
+
+**Evolutionary game theory**
+
+How travelers and operators adapt to new technology and policy.
+</div>
+
+<div class="area" markdown>
+:material-bus-electric:{ .area__icon }
+
+**Sustainable transportation**
+
+Decarbonizing urban bus fleets with hydrogen and electric technologies.
+</div>
+
+<div class="area" markdown>
+:material-truck-delivery-outline:{ .area__icon }
+
+**Supply chain logistics**
+
+Pricing, coordination and network design under government intervention.
+</div>
+
+<div class="area" markdown>
+:material-brain:{ .area__icon }
+
+**Machine-learning-accelerated optimization**
+
+Learning-assisted solution methods for large bi-level models.
+</div>
+
 </div>
 
 ## Current Status
@@ -67,7 +123,11 @@ I am advancing this research agenda toward postdoctoral work and a long-term aca
 
 ## Recent News
 
+<div class="timeline" markdown>
+
 - **December 2, 2026** — Successfully completed my **Ph.D. dissertation defense** in Industrial Engineering at Dalhousie University (*"Towards Green Mobility: A Comprehensive Analysis of Public Transportation's Transition to Hydrogen Energy"*).
 - **Summer 2026** — Presented at the **Canadian Operational Research Society (CORS 2026)** in Kingston, Canada, and received the **Transportation and Logistics SIG Gilbert Laporte Student Paper Award** for equity-aware bi-level urban bus fleet transition modeling.
 - **Summer 2026** — Presented bi-level optimization research on equitable public bus fleet transition under uncertainty at the **International Conference on Operations Research (OR 2026)** in Passau, Germany.
 - **2026** — Published *"From waste to profit: An environmental, social, and governance (ESG) framework for integrating recycled plastic into sustainable concrete production"* in ***Transportation Research Part E: Logistics and Transportation Review*** (Vol. 209, 104757). See [Publications](publications.md).
+
+</div>

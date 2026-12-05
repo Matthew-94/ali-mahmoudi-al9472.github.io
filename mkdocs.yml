@@ -1,4 +1,4 @@
-site_name: Dr. Ali Mahmoudi
+site_name: Ali Mahmoudi
 site_url: https://Matthew-94.github.io/ali-mahmoudi-al9472.github.io/
 site_description: >-
   Dr. Ali Mahmoudi, Ph.D. in Industrial Engineering at Dalhousie University.
@@ -96,6 +96,9 @@ extra_css:
 
 extra_javascript:
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+  - javascripts/three.min.js
+  - javascripts/hero3d.js
+  - javascripts/effects.js
 
 extra:
   social:

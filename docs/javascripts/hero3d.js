@@ -5,7 +5,7 @@
    Light pulses travel down (decision) and back up (response). */
 (function () {
   var KEY = "__heroScene";
-  var SKY = 0x38bdf8, EMERALD = 0x34d399, VIOLET = 0xa78bfa;
+  var DARK, LIGHT, T;
 
   function glow() {
     var c = document.createElement("canvas");
@@ -60,7 +60,7 @@
     pairs.forEach(function (p) { a.push(p[0].x, p[0].y, p[0].z, p[1].x, p[1].y, p[1].z); });
     var g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(a, 3));
-    return new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: color, transparent: true, opacity: opacity, depthWrite: false }));
+    return new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: color, transparent: true, opacity: Math.min(1, opacity * T.k), depthWrite: false }));
   }
 
   function dots(list, color, size, tex) {
@@ -70,13 +70,13 @@
     g.setAttribute("position", new THREE.Float32BufferAttribute(a, 3));
     return new THREE.Points(g, new THREE.PointsMaterial({
       color: color, size: size, map: tex, transparent: true, depthWrite: false,
-      blending: THREE.AdditiveBlending, sizeAttenuation: true
+      blending: T.blend, sizeAttenuation: true
     }));
   }
 
   function slab(y, w, d, color) {
     var geo = new THREE.PlaneGeometry(w, d), grp = new THREE.Group();
-    grp.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: color, transparent: true, opacity: 0.07, side: THREE.DoubleSide, depthWrite: false })));
+    grp.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: color, transparent: true, opacity: T.slab, side: THREE.DoubleSide, depthWrite: false })));
     grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: color, transparent: true, opacity: 0.4 })));
     grp.rotation.x = -Math.PI / 2;
     grp.position.y = y;
@@ -88,6 +88,9 @@
     var host = document.querySelector("[data-hero-canvas]");
     if (!host || !window.THREE) return;
 
+    DARK = { sky: 0x38bdf8, emerald: 0x34d399, violet: 0xa78bfa, pulse: 0xe0f2fe, npulse: 0xede9fe, blend: THREE.AdditiveBlending, k: 1, slab: 0.07 };
+    LIGHT = { sky: 0x0284c7, emerald: 0x059669, violet: 0x7c3aed, pulse: 0x0f172a, npulse: 0x4c1d95, blend: THREE.NormalBlending, k: 1.45, slab: 0.06 };
+    T = document.body.getAttribute("data-md-color-scheme") === "slate" ? DARK : LIGHT;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var renderer;
     try {
@@ -113,17 +116,17 @@
     leader.forEach(function (a) { nearest(follower, new THREE.Vector3(a.x, BOTTOM, a.z), 4).forEach(function (b) { vertical.push([a, b]); }); });
 
     var group = new THREE.Group();
-    group.add(slab(TOP, W + 0.8, D + 0.8, SKY), slab(BOTTOM, W + 0.8, D + 0.8, EMERALD));
-    group.add(segments(links(leader, 2), SKY, 0.55), segments(links(follower, 2), EMERALD, 0.4));
-    group.add(segments(vertical, 0xe0f2fe, 0.1));
-    group.add(dots(leader, SKY, 0.55, tex), dots(follower, EMERALD, 0.32, tex));
+    group.add(slab(TOP, W + 0.8, D + 0.8, T.sky), slab(BOTTOM, W + 0.8, D + 0.8, T.emerald));
+    group.add(segments(links(leader, 2), T.sky, 0.55), segments(links(follower, 2), T.emerald, 0.4));
+    group.add(segments(vertical, T.pulse, 0.1));
+    group.add(dots(leader, T.sky, 0.55, tex), dots(follower, T.emerald, 0.32, tex));
 
     // travelling pulses
     var P = reduce ? 0 : 34, pulse = [], pos = new Float32Array(P * 3);
     for (var i = 0; i < P; i++) pulse.push({ link: vertical[Math.floor(Math.random() * vertical.length)], t: Math.random(), s: 0.12 + Math.random() * 0.1 });
     var pg = new THREE.BufferGeometry();
     pg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    var pulses = new THREE.Points(pg, new THREE.PointsMaterial({ color: 0xe0f2fe, size: 0.3, map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    var pulses = new THREE.Points(pg, new THREE.PointsMaterial({ color: T.pulse, size: 0.3, map: tex, transparent: true, depthWrite: false, blending: T.blend }));
     group.add(pulses);
 
     // neural network between the layers: the machine-learning / AI part
@@ -136,13 +139,13 @@
       net.push(col);
     });
     for (var c = 0; c < net.length - 1; c++) net[c].forEach(function (a) { net[c + 1].forEach(function (b) { netEdges.push([a, b]); }); });
-    group.add(segments(netEdges, VIOLET, 0.3), dots([].concat.apply([], net), VIOLET, 0.42, tex));
+    group.add(segments(netEdges, T.violet, 0.3), dots([].concat.apply([], net), T.violet, 0.42, tex));
 
     var NP = reduce ? 0 : 30, npulse = [], npos = new Float32Array(NP * 3);
     for (var m = 0; m < NP; m++) npulse.push({ link: netEdges[Math.floor(Math.random() * netEdges.length)], t: Math.random(), s: 0.45 + Math.random() * 0.3 });
     var ng = new THREE.BufferGeometry();
     ng.setAttribute("position", new THREE.BufferAttribute(npos, 3));
-    group.add(new THREE.Points(ng, new THREE.PointsMaterial({ color: 0xede9fe, size: 0.24, map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
+    group.add(new THREE.Points(ng, new THREE.PointsMaterial({ color: T.npulse, size: 0.24, map: tex, transparent: true, depthWrite: false, blending: T.blend })));
     scene.add(group);
 
     var target = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
@@ -208,9 +211,12 @@
     }
     resize();
 
+    var mo = new MutationObserver(init);
+    mo.observe(document.body, { attributes: true, attributeFilter: ["data-md-color-scheme"] });
+
     window[KEY] = {
       dispose: function () {
-        stop(); io.disconnect(); ro.disconnect();
+        mo.disconnect(); stop(); io.disconnect(); ro.disconnect();
         hero.removeEventListener("pointermove", onMove);
         hero.removeEventListener("pointerleave", onLeave);
         scene.traverse(function (o) {

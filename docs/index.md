@@ -29,9 +29,34 @@ hide:
 </div>
 </div>
 
-<div class="stats">
-  <div class="stat"><span class="stat__n" data-count="9">9</span><span class="stat__l">Peer-reviewed papers</span></div>
-  <div class="stat"><span class="stat__n" data-count="7">7</span><span class="stat__l">Conference talks</span></div>
+<div class="stats" markdown>
+
+<div class="stat" markdown>
+:material-book-open-page-variant-outline:{ .stat__icon }
+<div class="stat__n" data-count="9">9</div>
+<div class="stat__l">Peer-reviewed papers</div>
+<div class="stat__bars" aria-hidden="true">
+    <span class="bar" style="--k:0.5;--i:0" title="2014: 1"><u>1</u><i></i><em>2014</em></span>
+    <span class="bar" style="--k:1;--i:1" title="2020: 2"><u>2</u><i></i><em>2020</em></span>
+    <span class="bar" style="--k:0.5;--i:2" title="2021: 1"><u>1</u><i></i><em>2021</em></span>
+    <span class="bar" style="--k:1;--i:3" title="2022: 2"><u>2</u><i></i><em>2022</em></span>
+    <span class="bar" style="--k:1;--i:4" title="2025: 2"><u>2</u><i></i><em>2025</em></span>
+    <span class="bar" style="--k:0.5;--i:5" title="2026: 1"><u>1</u><i></i><em>2026</em></span>
+</div>
+</div>
+
+<div class="stat" markdown>
+:material-presentation:{ .stat__icon }
+<div class="stat__n" data-count="7">7</div>
+<div class="stat__l">Conference talks</div>
+<div class="stat__bars" aria-hidden="true">
+    <span class="bar" style="--k:0.5;--i:0" title="2020: 1"><u>1</u><i></i><em>2020</em></span>
+    <span class="bar" style="--k:1;--i:1" title="2024: 2"><u>2</u><i></i><em>2024</em></span>
+    <span class="bar" style="--k:1;--i:2" title="2025: 2"><u>2</u><i></i><em>2025</em></span>
+    <span class="bar" style="--k:1;--i:3" title="2026: 2"><u>2</u><i></i><em>2026</em></span>
+</div>
+</div>
+
 </div>
 
 I recently earned my Ph.D. in Industrial Engineering from Dalhousie University, building on an academic foundation that combines a B.Sc. in Computer Science and an M.Sc. in Industrial Engineering. My interdisciplinary background bridges algorithmic computing, mathematical modeling, and decision science to solve complex, large-scale real-world problems.

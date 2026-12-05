@@ -498,16 +498,41 @@
 [data-md-color-scheme="slate"] .chip--award { color: #fcd34d; }
 [data-md-color-scheme="slate"] .chip--thesis { color: #cbd5e1; }
 
-.md-typeset table:not([class]) {
+
+/* Clean tables with wider column spacing */
+.md-typeset table {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
   border: 1px solid var(--ink-line);
   border-radius: 12px;
-  overflow: hidden;
+  font-size: 0.85rem;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
 }
-.md-typeset table:not([class]) thead th { background: rgba(15, 23, 42, 0.06); font-weight: 600; }
-[data-md-color-scheme="slate"] .md-typeset table:not([class]) thead th { background: rgba(255, 255, 255, 0.06); }
-.md-typeset table:not([class]) tbody tr { transition: background-color 0.2s; }
-.md-typeset table:not([class]) tbody tr:hover { background: rgba(2, 132, 199, 0.07); }
+
+.md-typeset table th,
+.md-typeset table td {
+  padding: 0.7rem 2rem !important;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.md-typeset table thead th {
+  background: rgba(15, 23, 42, 0.06);
+  font-weight: 600;
+}
+
+[data-md-color-scheme="slate"] .md-typeset table thead th {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.md-typeset table tbody tr {
+  transition: background-color 0.2s;
+}
+
+.md-typeset table tbody tr:hover {
+  background: rgba(2, 132, 199, 0.07);
+}
 
 /* =========================================================
    9. Scroll reveal (class added by effects.js only when motion is allowed)

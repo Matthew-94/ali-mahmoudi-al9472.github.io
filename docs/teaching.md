@@ -84,6 +84,6 @@ Project: *Mathematical Formulation: Age-Structured Multi-Objective Transit Fleet
 
 | Course / Topic | Level & Duration | Role |
 | :--- | :--- | :--- |
-| **Game Theory** | Graduate (Two Terms) | Teaching Assistant |
-| **System Dynamics** | Graduate (One Term) | Teaching Assistant |
+| **Game Theory** | Graduate (Two Semesters) | Teaching Assistant |
+| **System Dynamics** | Graduate (One Semester) | Teaching Assistant |
 | **MATLAB** | Two Years | Instructor |

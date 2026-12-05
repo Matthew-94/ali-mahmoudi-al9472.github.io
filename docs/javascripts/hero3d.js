@@ -164,8 +164,8 @@
       camera.updateProjectionMatrix();
       var vh = 2 * DIST * Math.tan((FOV * Math.PI) / 360), vw = vh * aspect;
       var wide = aspect > 1.4;
-      group.position.x = wide ? vw * 0.21 : 0;
-      group.scale.setScalar(Math.min(1, (vw * (wide ? 0.36 : 0.95)) / (W + 1)));
+      group.position.x = wide ? vw * 0.3 : 0;
+      group.scale.setScalar(Math.min(1, (vw * (wide ? 0.3 : 0.95)) / (W + 1)));
       if (reduce) draw(0);
     }
 

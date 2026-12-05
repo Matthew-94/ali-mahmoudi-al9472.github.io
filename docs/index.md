@@ -17,8 +17,9 @@ hide:
 
 # Ali Mahmoudi, Ph.D. { .hero__name }
 
-<p class="hero__line">I build optimization and game-theory models for <span class="roles" data-roles="bi-level optimization|machine learning and AI|evolutionary game theory|sustainable transportation|supply chain logistics">bi-level optimization</span></p>
+<p class="hero__line">My research integrates machine learning, mathematical optimization, and game theory to advance <span class="roles" data-roles="bi-level optimization|sustainable transportation systems|strategic decision-making|supply chain management">bi-level optimization</span></p>
 <p class="hero__line hero__line--muted">Dalhousie University, Halifax, Nova Scotia, Canada</p>
+
 
 <div class="hero__actions" markdown>
 [:material-file-document-outline: Curriculum Vitae](cv.pdf){ .md-button .md-button--primary }

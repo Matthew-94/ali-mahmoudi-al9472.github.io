@@ -132,3 +132,61 @@
   if (window.document$) document$.subscribe(init);
   else document.addEventListener("DOMContentLoaded", init);
 })();
+
+
+/* Homepage welcome overlay: isolated from the existing effects. */
+(function () {
+  var key = 'aliAcademicWelcomeSeen';
+  var visited = false;
+  var active = null;
+  var timer = null;
+  try { visited = sessionStorage.getItem(key) === 'true'; } catch (_) {}
+
+  function finish(dialog) {
+    clearTimeout(timer);
+    timer = null;
+    if (dialog.open) dialog.close();
+    dialog.classList.remove('is-closing');
+    document.documentElement.classList.remove('welcome-open');
+    if (active === dialog) active = null;
+  }
+
+  function enter() {
+    var dialog = active;
+    if (!dialog || !dialog.open || dialog.classList.contains('is-closing')) return;
+    visited = true;
+    try { sessionStorage.setItem(key, 'true'); } catch (_) {}
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finish(dialog);
+    } else {
+      dialog.classList.add('is-closing');
+      timer = setTimeout(function () { finish(dialog); }, 1000);
+    }
+  }
+
+  function initWelcome() {
+    if (active && !active.isConnected) finish(active);
+    var dialog = document.getElementById('welcome-screen');
+    if (!dialog || visited || dialog.open || typeof dialog.showModal !== 'function') return;
+    if (!dialog.dataset.welcomeBound) {
+      dialog.dataset.welcomeBound = 'true';
+      dialog.querySelector('.welcome-enter').addEventListener('click', enter);
+      dialog.addEventListener('cancel', function (event) { event.preventDefault(); enter(); });
+    }
+    dialog.showModal();
+    active = dialog;
+    document.documentElement.classList.add('welcome-open');
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (!active || !active.open) return;
+    if (event.code === 'Space' || event.key === 'Enter') {
+      event.preventDefault();
+      enter();
+    }
+  }, true);
+
+  if (window.document$) window.document$.subscribe(initWelcome);
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initWelcome);
+  else initWelcome();
+})();

@@ -4,6 +4,22 @@ hide:
   - navigation
 ---
 
+<dialog id="welcome-screen" aria-label="Welcome to Ali Mahmoudi's academic website">
+  <div class="welcome-bg" aria-hidden="true"></div>
+  <div class="welcome-vignette" aria-hidden="true"></div>
+  <div class="welcome-layout">
+    <div class="welcome-content">
+      <div class="welcome-signature">Ali Mahmoudi</div>
+      <div class="welcome-infinity" aria-hidden="true">∞</div>
+      <div class="welcome-subtitle">Research • Optimization • Machine Learning • Systems</div>
+    </div>
+    <div class="welcome-footer">
+      <button type="button" class="welcome-enter" autofocus>Enter Site</button>
+      <span class="welcome-hint">or press Spacebar</span>
+    </div>
+  </div>
+</dialog>
+
 <div class="hero" markdown>
 <div class="hero__canvas" data-hero-canvas aria-hidden="true"></div>
 <div class="hero__inner" markdown>

@@ -189,8 +189,21 @@
   min-height: 26rem;
   margin: 0.2rem 0 1.4rem;
 }
-.hero__canvas { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.hero__canvas canvas { display: block; width: 100%; height: 100%; }
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.92;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.65) 18%, #000 34%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.65) 18%, #000 34%, #000 84%, transparent 100%);
+}
+.hero__canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: saturate(1.03) drop-shadow(0 6px 18px rgba(56, 189, 248, 0.08));
+}
 .hero__inner {
   position: relative;
   z-index: 1;
@@ -276,7 +289,7 @@
 
 @media (max-width: 980px) {
   .hero__inner { max-width: 100%; }
-  .hero__canvas { opacity: 0.35; }
+  .hero__canvas { opacity: 0.55; }
 }
 @media (max-width: 640px) {
   .hero__inner { grid-template-columns: 1fr; gap: 1.4rem; }

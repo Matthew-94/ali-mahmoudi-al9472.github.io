@@ -20,33 +20,11 @@ hide:
   </div>
 </dialog>
 
-<div class="hero" markdown>
-<div class="hero__canvas" data-hero-canvas aria-hidden="true"></div>
-<div class="hero__inner" markdown>
-<div class="hero__photo" markdown>
-<img src="assets/images/profile.jpg" alt="Portrait of Ali Mahmoudi">
-</div>
-<div class="hero__text" markdown>
+<div class="home-layout" markdown="1">
 
-:material-school-outline: Industrial Engineering · Operations Research
-{ .hero__badge }
+<div class="stats stats--sidebar" role="region" aria-label="Research statistics" markdown>
 
-# Ali Mahmoudi, Ph.D. { .hero__name }
-
-<p class="hero__line">My research integrates machine learning, mathematical optimization, and game theory to advance <span class="roles" data-roles="bi-level optimization|sustainable transportation systems|strategic decision-making|supply chain management">bi-level optimization</span></p>
-<p class="hero__line hero__line--muted">Dalhousie University, Halifax, Nova Scotia, Canada</p>
-
-
-<div class="hero__actions" markdown>
-[:material-file-document-outline: Curriculum Vitae](cv.pdf){ .md-button .md-button--primary }
-[:material-email-outline: Get in Touch](mailto:Ali.mahmoudi@dal.ca){ .md-button }
-</div>
-
-</div>
-</div>
-</div>
-
-<div class="stats" markdown>
+<p class="stats__heading">Research in numbers</p>
 
 <div class="stat" markdown>
 :material-book-open-page-variant-outline:{ .stat__icon }
@@ -74,7 +52,42 @@ hide:
 </div>
 </div>
 
+<div class="stat stat--citations" markdown>
+:material-format-quote-close:{ .stat__icon }
+<div class="stat__n" data-count="153">153</div>
+<div class="stat__l">Citations</div>
 </div>
+
+</div>
+
+<div class="home-body" markdown="1">
+
+<div class="hero" markdown>
+<div class="hero__canvas" data-hero-canvas aria-hidden="true"></div>
+<div class="hero__inner" markdown>
+<div class="hero__photo" markdown>
+<img src="assets/images/profile.jpg" alt="Portrait of Ali Mahmoudi">
+</div>
+<div class="hero__text" markdown>
+
+:material-school-outline: Industrial Engineering · Operations Research
+{ .hero__badge }
+
+# Ali Mahmoudi, Ph.D. { .hero__name }
+
+<p class="hero__line">My research integrates machine learning, mathematical optimization, and game theory to advance <span class="roles" data-roles="bi-level optimization|sustainable transportation systems|strategic decision-making|supply chain management">bi-level optimization</span></p>
+<p class="hero__line hero__line--muted">Dalhousie University, Halifax, Nova Scotia, Canada</p>
+
+
+<div class="hero__actions" markdown>
+[:material-file-document-outline: Curriculum Vitae](cv.pdf){ .md-button .md-button--primary }
+[:material-email-outline: Get in Touch](mailto:Ali.mahmoudi@dal.ca){ .md-button }
+</div>
+
+</div>
+</div>
+</div>
+
 
 I recently earned my Ph.D. in Industrial Engineering from Dalhousie University, building on an academic foundation that combines a B.Sc. in Computer Science and an M.Sc. in Industrial Engineering. My interdisciplinary background bridges algorithmic computing, mathematical modeling, and decision science to solve complex, large-scale real-world problems.
 
@@ -171,5 +184,9 @@ Learning-assisted solution methods for large bi-level models.
 - **Summer 2026** — Presented at the **Canadian Operational Research Society (CORS 2026)** in Kingston, Canada, and received the **Transportation and Logistics SIG Gilbert Laporte Student Paper Award** for equity-aware bi-level urban bus fleet transition modeling.
 - **Summer 2026** — Presented bi-level optimization research on equitable public bus fleet transition under uncertainty at the **International Conference on Operations Research (OR 2026)** in Passau, Germany.
 - **2026** — Published *"From waste to profit: An environmental, social, and governance (ESG) framework for integrating recycled plastic into sustainable concrete production"* in ***Transportation Research Part E: Logistics and Transportation Review*** (Vol. 209, 104757). See [Publications](publications.md).
+
+</div>
+
+</div>
 
 </div>

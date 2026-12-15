@@ -650,3 +650,125 @@ html.welcome-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   #welcome-screen, #welcome-screen::backdrop, #welcome-screen * { animation: none !important; transition: none !important; }
 }
+
+
+/* =========================================================
+   Homepage: compact research metrics in the left-hand column
+   ========================================================= */
+.home-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.home-body { min-width: 0; }
+.stats.stats--sidebar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.55rem;
+  margin: 0;
+  min-width: 0;
+}
+.md-typeset .stats--sidebar .stats__heading {
+  grid-column: 1 / -1;
+  margin: 0 0 0.15rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.stats--sidebar .stat {
+  grid-template-columns: 1.65rem minmax(0, 1fr);
+  column-gap: 0.5rem;
+  padding: 0.65rem 0.6rem 0.55rem;
+  border-radius: 12px;
+  min-width: 0;
+  box-shadow: 0 8px 20px -14px rgba(2, 132, 199, 0.5);
+}
+.stats--sidebar .stat::before { height: 2px; }
+.md-typeset .stats--sidebar .stat__icon {
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 9px;
+}
+.md-typeset .stats--sidebar .stat__icon svg { width: 0.95rem; height: 0.95rem; }
+.stats--sidebar .stat__n { font-size: 2rem; }
+.stats--sidebar .stat__l { font-size: 0.67rem; line-height: 1.25; margin-top: 0.12rem; }
+.stats--sidebar .stat__bars { height: 2.65rem; gap: 0.18rem; margin: 0.55rem 0 0.85rem; }
+.stats--sidebar .bar { min-width: 0; max-width: none; }
+.stats--sidebar .bar i { height: calc(var(--k) * 1.85rem); border-radius: 3px 3px 1px 1px; }
+.stats--sidebar .bar u { font-size: 0.5rem; margin-bottom: 0.1rem; }
+.stats--sidebar .bar em { font-size: 0.46rem; margin-top: 0.15rem; }
+.stats--sidebar .stat--citations { min-height: 3.3rem; }
+
+/* Use the actual left edge of the viewport on wide screens, rather than
+   the left edge of Material's centered article. Other pages are unchanged. */
+@media screen and (min-width: 1100px) {
+  .md-main__inner.md-grid:has(.home-layout) { max-width: none; }
+  .md-content:has(.home-layout) { min-width: 0; }
+  .md-content__inner:has(> .home-layout) { margin-inline: 0.9rem; }
+  .home-layout {
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .home-body { max-width: 61rem; width: 100%; margin-inline: auto; }
+  .stats.stats--sidebar { grid-template-columns: minmax(0, 1fr); padding-top: 1.1rem; }
+}
+@media screen and (min-width: 1700px) {
+  /* A matching right-hand gutter keeps the main website centered. */
+  .home-layout { grid-template-columns: 10.5rem minmax(0, 1fr) 10.5rem; }
+}
+@media screen and (max-width: 1099px) {
+  .home-body { grid-row: 1; }
+  /* Keep the compact stats near the top of the homepage, before the biography. */
+  .home-layout { display: flex; flex-direction: column; }
+  .home-body { width: 100%; display: contents; }
+  .home-body > .hero { order: -2; width: 100%; }
+  .stats.stats--sidebar { order: -1; width: 100%; max-width: 33rem; align-self: flex-start; }
+  .home-body > :not(.hero) { width: 100%; }
+  .home-layout { gap: 0; }
+  .stats.stats--sidebar { margin-bottom: 1rem; }
+}
+@media screen and (max-width: 620px) {
+  .stats.stats--sidebar { grid-template-columns: minmax(0, 1fr); max-width: 15rem; }
+}
+
+/* =========================================================
+   Homepage only: subtle academic landscape background
+   Existing fixed background layers are reused so the text,
+   navigation, statistics, and welcome dialog remain unaffected.
+   ========================================================= */
+[data-md-color-scheme="default"] {
+  --academic-bg-opacity: 0.08;
+  --academic-bg-base: 248, 250, 252;
+}
+[data-md-color-scheme="slate"] {
+  --academic-bg-opacity: 0.06;
+  --academic-bg-base: 10, 16, 32;
+}
+
+/* The solid-tint layer hides 92% (light) or 94% (dark) of the
+   photograph. The photograph remains fixed during scrolling. */
+.md-container:has(.home-layout)::before {
+  background:
+    linear-gradient(
+      rgba(var(--academic-bg-base, 248, 250, 252), calc(1 - var(--academic-bg-opacity, 0.08))),
+      rgba(var(--academic-bg-base, 248, 250, 252), calc(1 - var(--academic-bg-opacity, 0.08)))
+    ),
+    url("../assets/images/academic-bg.jpg") center center / cover no-repeat;
+}
+
+/* Keep a trace of the original network motif without competing
+   with the landscape. Other pages retain their original design. */
+.md-container:has(.home-layout)::after {
+  opacity: 0.035;
+}
+
+@media print {
+  .md-container:has(.home-layout)::before,
+  .md-container:has(.home-layout)::after {
+    display: none;
+  }
+}

@@ -1,0 +1,91 @@
+name: Update research metrics and deploy website
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 8 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: academic-website-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install MkDocs dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Restore previous Scholar snapshot
+        uses: actions/cache/restore@v4
+        with:
+          path: .scholar-cache/research-metrics.json
+          key: scholar-snapshot-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: scholar-snapshot-v1-
+      - name: Use previous valid snapshot if newer
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          target = Path('docs/assets/data/research-metrics.json')
+          cache = Path('.scholar-cache/research-metrics.json')
+          if cache.is_file():
+              old = json.loads(cache.read_text(encoding='utf-8'))
+              data = json.loads(target.read_text(encoding='utf-8'))
+              previous = old.get('scholar') or {}
+              current = data.get('scholar') or {}
+              if previous.get('updated_at', '') > current.get('updated_at', ''):
+                  data['scholar'] = previous
+                  target.write_text(json.dumps(data, indent=2)+'\n', encoding='utf-8')
+          PY
+      - name: Refresh research metrics
+        id: scholar
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+        run: |
+          if python scripts/update_research_metrics.py --require-scholar; then
+            echo 'synced=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'synced=false' >> "$GITHUB_OUTPUT"
+            echo '::warning::Scholar refresh failed. The site will use the last available snapshot.'
+            python scripts/update_research_metrics.py --local-only
+          fi
+      - name: Prepare successful snapshot for future builds
+        if: steps.scholar.outputs.synced == 'true'
+        run: |
+          mkdir -p .scholar-cache
+          cp docs/assets/data/research-metrics.json .scholar-cache/research-metrics.json
+      - name: Save successful snapshot
+        if: steps.scholar.outputs.synced == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .scholar-cache/research-metrics.json
+          key: scholar-snapshot-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Build website
+        run: mkdocs build --clean
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4

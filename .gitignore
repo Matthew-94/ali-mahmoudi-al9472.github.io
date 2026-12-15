@@ -1,0 +1,12 @@
+# Local build and environment files
+.venv/
+site/
+/My Website/
+*.rar
+*.zip
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.scholar-cache/

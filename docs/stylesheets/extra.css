@@ -736,7 +736,7 @@ html.welcome-open { overflow: hidden; }
 }
 
 /* =========================================================
-   Homepage only: subtle academic landscape background
+   All pages: subtle academic landscape background
    Existing fixed background layers are reused so the text,
    navigation, statistics, and welcome dialog remain unaffected.
    ========================================================= */
@@ -751,7 +751,7 @@ html.welcome-open { overflow: hidden; }
 
 /* The solid-tint layer hides 92% (light) or 94% (dark) of the
    photograph. The photograph remains fixed during scrolling. */
-.md-container:has(.home-layout)::before {
+.md-container::before {
   background:
     linear-gradient(
       rgba(var(--academic-bg-base, 248, 250, 252), calc(1 - var(--academic-bg-opacity, 0.08))),
@@ -761,14 +761,14 @@ html.welcome-open { overflow: hidden; }
 }
 
 /* Keep a trace of the original network motif without competing
-   with the landscape. Other pages retain their original design. */
-.md-container:has(.home-layout)::after {
+   with the landscape on every page. */
+.md-container::after {
   opacity: 0.035;
 }
 
 @media print {
-  .md-container:has(.home-layout)::before,
-  .md-container:has(.home-layout)::after {
+  .md-container::before,
+  .md-container::after {
     display: none;
   }
 }

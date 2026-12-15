@@ -683,38 +683,138 @@ html.welcome-open { overflow: hidden; }
   margin: 0;
   min-width: 0;
 }
+/* Editorial research-metrics design: restrained, legible and compact. */
+.stats.stats--sidebar {
+  --metric-bg: rgba(255,255,255,.88);
+  --metric-border: rgba(35,58,77,.14);
+  --metric-text: #162c40;
+  --metric-muted: #516577;
+  --metric-accent: #167f93;
+  --metric-icon-bg: #e9f2f5;
+  --metric-bar: #6e9eb2;
+  --metric-bar-last: #167f93;
+  --metric-axis: rgba(44,70,89,.17);
+  gap: .6rem;
+}
+[data-md-color-scheme="slate"] .stats.stats--sidebar {
+  --metric-bg: rgba(19,32,49,.88);
+  --metric-border: rgba(179,204,223,.20);
+  --metric-text: #e4edf4;
+  --metric-muted: #b1c2d1;
+  --metric-accent: #83c6d6;
+  --metric-icon-bg: rgba(99,179,199,.13);
+  --metric-bar: #547e95;
+  --metric-bar-last: #83c6d6;
+  --metric-axis: rgba(179,204,223,.20);
+}
 .md-typeset .stats--sidebar .stats__heading {
   grid-column: 1 / -1;
-  margin: 0 0 0.15rem;
-  color: var(--md-default-fg-color--light);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  margin: 0 0 .25rem;
+  padding: 0 .08rem;
+  color: var(--metric-muted);
+  font-size: .57rem;
+  font-weight: 650;
+  letter-spacing: .105em;
+  line-height: 1.5;
   text-transform: uppercase;
 }
 .stats--sidebar .stat {
-  grid-template-columns: 1.65rem minmax(0, 1fr);
-  column-gap: 0.5rem;
-  padding: 0.65rem 0.6rem 0.55rem;
-  border-radius: 12px;
+  grid-template-columns: minmax(0,1fr) 1.35rem;
+  grid-template-rows: auto auto;
+  column-gap: .35rem;
+  row-gap: .28rem;
+  padding: .72rem .65rem .65rem;
+  border: 1px solid var(--metric-border);
+  border-radius: 10px;
   min-width: 0;
-  box-shadow: 0 8px 20px -14px rgba(2, 132, 199, 0.5);
+  background: var(--metric-bg);
+  box-shadow: 0 3px 10px rgba(15,35,52,.035);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  align-items: start;
 }
-.stats--sidebar .stat::before { height: 2px; }
+.stats--sidebar .stat::before { display: none; }
+.stats--sidebar .stat > p {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  margin: 0;
+  align-self: start;
+  justify-self: end;
+  line-height: 1;
+}
 .md-typeset .stats--sidebar .stat__icon {
-  width: 1.65rem;
-  height: 1.65rem;
-  border-radius: 9px;
+  display: inline-grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 7px;
+  background: var(--metric-icon-bg);
+  color: var(--metric-accent);
+  box-shadow: none;
+  transition: none;
 }
-.md-typeset .stats--sidebar .stat__icon svg { width: 0.95rem; height: 0.95rem; }
-.stats--sidebar .stat__n { font-size: 2rem; }
-.stats--sidebar .stat__l { font-size: 0.67rem; line-height: 1.25; margin-top: 0.12rem; }
-.stats--sidebar .stat__bars { height: 2.65rem; gap: 0.18rem; margin: 0.55rem 0 0.85rem; }
+.md-typeset .stats--sidebar .stat__icon svg { width: .78rem; height: .78rem; }
+.stats--sidebar .stat:hover .stat__icon { transform: none; }
+.stats--sidebar .stat__n {
+  grid-column: 1;
+  grid-row: 2;
+  font-family: inherit;
+  font-size: 1.85rem;
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+  background: none;
+  color: var(--metric-text);
+}
+.stats--sidebar .stat__l {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  color: var(--metric-muted);
+  font-size: .62rem;
+  font-weight: 550;
+  letter-spacing: -.005em;
+  line-height: 1.4;
+  align-self: center;
+}
+.stats--sidebar .stat__bars {
+  grid-column: 1 / -1;
+  height: 2.65rem;
+  gap: .23rem;
+  margin: .55rem 0 .68rem;
+  border-bottom: 1px solid var(--metric-axis);
+}
 .stats--sidebar .bar { min-width: 0; max-width: none; }
-.stats--sidebar .bar i { height: calc(var(--k) * 1.85rem); border-radius: 3px 3px 1px 1px; }
-.stats--sidebar .bar u { font-size: 0.5rem; margin-bottom: 0.1rem; }
-.stats--sidebar .bar em { font-size: 0.46rem; margin-top: 0.15rem; }
-.stats--sidebar .stat--citations { min-height: 3.3rem; }
+.stats--sidebar .bar i {
+  width: 72%;
+  height: calc(var(--k) * 1.65rem);
+  border-radius: 2px 2px 0 0;
+  background: var(--metric-bar);
+}
+.stats--sidebar .bar:last-child i { background: var(--metric-bar-last); }
+.stats--sidebar .bar u {
+  font-size: .48rem;
+  margin-bottom: .15rem;
+  font-weight: 550;
+  color: var(--metric-muted);
+  font-variant-numeric: tabular-nums;
+}
+.stats--sidebar .bar em {
+  font-size: .45rem;
+  margin-top: .17rem;
+  color: var(--metric-muted);
+  font-variant-numeric: tabular-nums;
+}
+.stats--sidebar .stat--citations { min-height: 3.6rem; }
+.stats--sidebar .stat--citations .stat__n { color: var(--metric-accent); }
+/* Keep compact metrics steady, rather than tilting on mouse movement. */
+.stats--sidebar .stat.tilt { transform: none; }
+.stats--sidebar .stat.tilt::after { display: none; }
+.stats--sidebar .stat.tilt:hover {
+  border-color: var(--metric-accent);
+  box-shadow: 0 3px 10px rgba(15,35,52,.05);
+}
 
 /* Use the actual left edge of the viewport on wide screens, rather than
    the left edge of Material's centered article. Other pages are unchanged. */
@@ -785,3 +885,161 @@ html.welcome-open { overflow: hidden; }
     display: none;
   }
 }
+
+
+/* =========================================================
+   Compact expandable research metrics (native disclosure)
+   Only the totals and labels are visible until expanded.
+   ========================================================= */
+.md-typeset .stats--sidebar .research-metric {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--metric-border);
+  border-radius: 10px;
+  background: var(--metric-bg);
+  color: var(--metric-text);
+  box-shadow: none;
+  overflow: hidden;
+  font-size: .68rem;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.md-typeset .stats--sidebar .research-metric:hover,
+.md-typeset .stats--sidebar .research-metric[data-open] {
+  border-color: var(--metric-accent);
+}
+.md-typeset .stats--sidebar .research-metric > .metric-summary {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: .18rem .5rem;
+  cursor: pointer;
+  list-style: none;
+  margin: 0;
+  padding: .58rem .72rem .62rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-weight: 400;
+  user-select: none;
+}
+/* Neutralize Material's built-in admonition/disclosure icons. */
+.md-typeset .stats--sidebar .research-metric > summary::before,
+.md-typeset .stats--sidebar .research-metric > summary::after {
+  content: none !important;
+  display: none !important;
+}
+.md-typeset .stats--sidebar .research-metric > summary::-webkit-details-marker { display: none; }
+.md-typeset .stats--sidebar .research-metric > summary::marker { content: ''; }
+.md-typeset .stats--sidebar .research-metric > summary:focus-visible {
+  outline: 2px solid var(--metric-accent);
+  outline-offset: -4px;
+  border-radius: 9px;
+}
+.metric-number {
+  grid-column: 1;
+  grid-row: 1;
+  color: var(--metric-text);
+  font-size: 1.65rem;
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+}
+.metric-label {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: .63rem;
+  color: var(--metric-muted);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.metric-chevron {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  width: .37rem;
+  height: .37rem;
+  border-right: 1.5px solid var(--metric-accent);
+  border-bottom: 1.5px solid var(--metric-accent);
+  transform: rotate(45deg);
+  margin-right: .1rem;
+  transition: transform .2s ease;
+}
+.research-metric[data-open] .metric-chevron { transform: rotate(225deg); }
+.md-typeset .research-metric:not([data-open]) > .metric-details { display: none; }
+.md-typeset .research-metric > .metric-details {
+  border-top: 1px solid var(--metric-border);
+  margin: 0 .72rem;
+  padding: .48rem 0 .65rem;
+}
+.md-typeset .research-metric .metric-detail-title {
+  margin: 0 0 .42rem;
+  color: var(--metric-muted);
+  font-size: .54rem;
+  font-weight: 650;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+.md-typeset .research-metric .metric-year-list {
+  display: grid;
+  gap: .3rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.md-typeset .research-metric .metric-year-list li {
+  display: grid;
+  grid-template-columns: 1.45rem minmax(0,1fr) .65rem;
+  align-items: center;
+  gap: .35rem;
+  padding: 0;
+  margin: 0;
+  font-size: .58rem;
+  color: var(--metric-muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.metric-track {
+  height: .25rem;
+  border-radius: 3px;
+  background: var(--metric-axis);
+  overflow: hidden;
+}
+.metric-track > span {
+  display: block;
+  width: var(--share);
+  height: 100%;
+  background: var(--metric-bar);
+  border-radius: inherit;
+}
+.metric-year-list li:last-child .metric-track > span { background: var(--metric-bar-last); }
+.metric-year-count { text-align: right; font-weight: 600; color: var(--metric-text); }
+.md-typeset .research-metric .metric-note { margin: 0; font-size: .59rem; color: var(--metric-muted); line-height: 1.55; }
+@media (prefers-reduced-motion: reduce) {
+  .research-metric, .metric-chevron { transition: none !important; }
+}
+
+/* Source and additional details in the expandable research metrics. */
+.md-typeset .research-metric .metric-note + .metric-detail-title,
+.md-typeset .research-metric .metric-year-list + .metric-detail-title { margin-top: .75rem; }
+.md-typeset .research-metric .metric-note { margin-top: .3rem; overflow-wrap: anywhere; }
+.md-typeset .research-metric .metric-source { margin-top: .65rem; }
+.md-typeset .research-metric .metric-source a { color: var(--metric-accent); text-decoration: underline; }
+
+/* Accessible button-driven disclosures; independent of Material's admonition/details styles. */
+.md-typeset .stats--sidebar .research-metric > button.metric-summary {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.md-typeset .stats--sidebar .research-metric > button.metric-summary:focus-visible {
+  outline: 2px solid var(--metric-accent);
+  outline-offset: -4px;
+  border-radius: 9px;
+}
+.md-typeset .stats--sidebar .metric-details[hidden] { display: none !important; }

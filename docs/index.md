@@ -22,43 +22,7 @@ hide:
 
 <div class="home-layout" markdown="1">
 
-<div class="stats stats--sidebar" role="region" aria-label="Research statistics" markdown>
-
-<p class="stats__heading">Research in numbers</p>
-
-<div class="stat" markdown>
-:material-book-open-page-variant-outline:{ .stat__icon }
-<div class="stat__n" data-count="9">9</div>
-<div class="stat__l">Peer-reviewed papers</div>
-<div class="stat__bars" aria-hidden="true">
-    <span class="bar" style="--k:0.5;--i:0" title="2014: 1"><u>1</u><i></i><em>2014</em></span>
-    <span class="bar" style="--k:1;--i:1" title="2020: 2"><u>2</u><i></i><em>2020</em></span>
-    <span class="bar" style="--k:0.5;--i:2" title="2021: 1"><u>1</u><i></i><em>2021</em></span>
-    <span class="bar" style="--k:1;--i:3" title="2022: 2"><u>2</u><i></i><em>2022</em></span>
-    <span class="bar" style="--k:1;--i:4" title="2025: 2"><u>2</u><i></i><em>2025</em></span>
-    <span class="bar" style="--k:0.5;--i:5" title="2026: 1"><u>1</u><i></i><em>2026</em></span>
-</div>
-</div>
-
-<div class="stat" markdown>
-:material-presentation:{ .stat__icon }
-<div class="stat__n" data-count="7">7</div>
-<div class="stat__l">Conference talks</div>
-<div class="stat__bars" aria-hidden="true">
-    <span class="bar" style="--k:0.5;--i:0" title="2020: 1"><u>1</u><i></i><em>2020</em></span>
-    <span class="bar" style="--k:1;--i:1" title="2024: 2"><u>2</u><i></i><em>2024</em></span>
-    <span class="bar" style="--k:1;--i:2" title="2025: 2"><u>2</u><i></i><em>2025</em></span>
-    <span class="bar" style="--k:1;--i:3" title="2026: 2"><u>2</u><i></i><em>2026</em></span>
-</div>
-</div>
-
-<div class="stat stat--citations" markdown>
-:material-format-quote-close:{ .stat__icon }
-<div class="stat__n" data-count="153">153</div>
-<div class="stat__l">Citations</div>
-</div>
-
-</div>
+<div class="stats stats--sidebar" data-research-metrics role="region" aria-label="Research statistics" markdown="0"></div>
 
 <div class="home-body" markdown="1">
 

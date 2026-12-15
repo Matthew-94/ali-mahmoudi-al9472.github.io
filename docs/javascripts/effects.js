@@ -190,3 +190,120 @@
   else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initWelcome);
   else initWelcome();
 })();
+
+/* Expandable research metrics: read a public, cached JSON snapshot.
+   No API key or third-party requests are exposed to visitors. */
+(function () {
+  var profile = 'https://scholar.google.com/citations?user=EpEnxlMAAAAJ&hl=en';
+  function node(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+  function note(parent, text) { parent.appendChild(node('p', 'metric-note', text)); }
+  function title(parent, text) { parent.appendChild(node('p', 'metric-detail-title', text)); }
+  function list(parent, data, label) {
+    var rows = Array.isArray(data.years) ? data.years : [];
+    if (rows.length) {
+      var ul = node('ul', 'metric-year-list');
+      ul.setAttribute('aria-label', label);
+      var max = Math.max(1, ...rows.map(function (r) { return r.count; }));
+      rows.forEach(function (r) {
+        var li = node('li');
+        li.appendChild(node('span', 'metric-year', String(r.year)));
+        var track = node('span', 'metric-track');
+        track.setAttribute('aria-hidden', 'true');
+        var bar = node('span'); bar.style.setProperty('--share', (r.count / max * 100) + '%');
+        track.appendChild(bar); li.appendChild(track);
+        li.appendChild(node('span', 'metric-year-count', String(r.count)));
+        ul.appendChild(li);
+      });
+      parent.appendChild(ul);
+    } else { note(parent, 'Yearly breakdown not available.'); }
+    if (data.unknown_year) note(parent, data.unknown_year + ' entries without a recorded year.');
+  }
+  function card(root, key, count, label) {
+    var box = root.querySelector('[data-metric="' + key + '"]');
+    box.querySelector('.metric-number').textContent = Number(count).toLocaleString('en-US');
+    box.querySelector('.metric-label').textContent = label;
+    var detail = box.querySelector('.metric-details');
+    detail.replaceChildren();
+    return detail;
+  }
+  function source(parent, timestamp) {
+    var p = node('p', 'metric-note metric-source');
+    var a = node('a', '', 'Google Scholar'); a.href = profile; a.target = '_blank'; a.rel = 'noopener noreferrer'; p.appendChild(a);
+    if (timestamp) p.appendChild(document.createTextNode(' · Updated ' + timestamp.slice(0, 10)));
+    parent.appendChild(p);
+  }
+  function render(root, data) {
+    if (!root.isConnected || !data.peer_reviewed || !data.conference_talks) return;
+    var s = data.scholar;
+    var papers = card(root, 'papers', s ? s.publications.total : data.peer_reviewed.total, s ? 'Scholar publications' : 'Peer-reviewed papers');
+    if (s) {
+      title(papers, 'Scholar publications by year'); list(papers, s.publications, 'Scholar publications by year');
+      note(papers, 'Includes all works listed in the Scholar profile.');
+    }
+    title(papers, s ? 'Peer-reviewed papers · ' + data.peer_reviewed.total : 'Yearly breakdown');
+    list(papers, data.peer_reviewed, 'Peer-reviewed papers by year');
+    if (s) source(papers, s.updated_at);
+    var talks = card(root, 'talks', data.conference_talks.total, 'Conference talks');
+    title(talks, 'Yearly breakdown'); list(talks, data.conference_talks, 'Conference talks by year');
+    var cites = card(root, 'citations', s ? s.citations.total : data.manual_citations, 'Citations');
+    if (s) {
+      title(cites, 'Citations by year'); list(cites, s.citations, 'Citations by year');
+      note(cites, 'h-index: ' + s.h_index + ' · i10-index: ' + s.i10_index);
+    } else { note(cites, 'Last manually supplied total. Automatic sync not yet available.'); }
+    source(cites, s && s.updated_at);
+  }
+  var fallback = {"scholar":null,"manual_citations":153,"peer_reviewed":{"total":9,"years":[{"year":2014,"count":1},{"year":2020,"count":2},{"year":2021,"count":1},{"year":2022,"count":2},{"year":2025,"count":2},{"year":2026,"count":1}],"unknown_year":0},"conference_talks":{"total":7,"years":[{"year":2020,"count":1},{"year":2024,"count":2},{"year":2025,"count":2},{"year":2026,"count":2}],"unknown_year":0}};
+  function mount(root) {
+    if (root.dataset.metricsMounted === '1') return;
+    root.dataset.metricsMounted = '1';
+    root.replaceChildren();
+    root.appendChild(node('p', 'stats__heading', 'Research in numbers'));
+    ['papers', 'talks', 'citations'].forEach(function (key) {
+      var box = node('div', 'research-metric');
+      box.setAttribute('data-metric', key);
+      var button = node('button', 'metric-summary');
+      button.type = 'button';
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-controls', 'research-metric-' + key);
+      button.appendChild(node('span', 'metric-number'));
+      button.appendChild(node('span', 'metric-label'));
+      var chevron = node('span', 'metric-chevron');
+      chevron.setAttribute('aria-hidden', 'true');
+      button.appendChild(chevron);
+      var details = node('div', 'metric-details');
+      details.id = 'research-metric-' + key;
+      details.hidden = true;
+      button.addEventListener('click', function () {
+        var open = button.getAttribute('aria-expanded') !== 'true';
+        button.setAttribute('aria-expanded', String(open));
+        box.toggleAttribute('data-open', open);
+        details.hidden = !open;
+      });
+      box.appendChild(button);
+      box.appendChild(details);
+      root.appendChild(box);
+    });
+    render(root, fallback);
+  }
+  function initMetrics() {
+    var root = document.querySelector('[data-research-metrics]');
+    if (!root || root.dataset.metricsMounted === '1') return;
+    mount(root);
+    // Derive the site root from the existing effects.js script, including project subpaths.
+    var script = Array.from(document.scripts).find(function (s) {
+      return s.src && /\/javascripts\/effects\.js(?:[?#]|$)/.test(s.src);
+    });
+    var url = script ? new URL('../assets/data/research-metrics.json', script.src) : new URL('assets/data/research-metrics.json', window.location.href);
+    fetch(url, {cache: 'no-cache'}).then(function (r) {
+      if (!r.ok) throw new Error('Metrics file unavailable'); return r.json();
+    }).then(function (data) { render(root, data); }).catch(function () { /* Keep static fallback. */ });
+  }
+  if (window.document$) window.document$.subscribe(initMetrics);
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMetrics);
+  else initMetrics();
+})();

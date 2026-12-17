@@ -12,7 +12,7 @@ copyright: Copyright &copy; 2026 Ali Mahmoudi
 theme:
   name: material
   language: en
-  favicon: assets/favicon.png
+  favicon: assets/am-tab.svg
   icon:
     logo: material/compass-rose
     repo: fontawesome/brands/github
@@ -52,7 +52,7 @@ nav:
   - Publications: publications.md
   - Teaching: teaching.md
   #- Projects & Code: projects.md
-  - CV: cv.pdf
+  - CV: cv.md
   # - Research Group: research-group.md   # <- uncomment when you start your lab
 
 # Page stays built and reachable by URL, but silences the "not in nav" notice

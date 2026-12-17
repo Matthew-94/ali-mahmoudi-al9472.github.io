@@ -82,7 +82,7 @@ hide:
 
 
 <div class="hero__actions" markdown>
-[:material-file-document-outline: Curriculum Vitae](cv.pdf){ .md-button .md-button--primary }
+[:material-file-document-outline: Curriculum Vitae](cv.md){ .md-button .md-button--primary }
 [:material-email-outline: Get in Touch](mailto:Ali.mahmoudi@dal.ca){ .md-button }
 </div>
 

@@ -4,21 +4,59 @@ hide:
   - navigation
 ---
 
-<dialog id="welcome-screen" aria-label="Welcome to Ali Mahmoudi's academic website">
-  <div class="welcome-bg" aria-hidden="true"></div>
-  <div class="welcome-vignette" aria-hidden="true"></div>
-  <div class="welcome-layout">
-    <div class="welcome-content">
-      <div class="welcome-signature">Ali Mahmoudi</div>
-      <div class="welcome-infinity" aria-hidden="true">∞</div>
-      <div class="welcome-subtitle">Research • Optimization • Machine Learning • Systems</div>
-    </div>
-    <div class="welcome-footer">
-      <button type="button" class="welcome-enter" autofocus>Enter Site</button>
-      <span class="welcome-hint">or press Spacebar</span>
-    </div>
+<div id="am-intro" hidden aria-hidden="true" markdown="0">
+  <svg class="am-waves" viewBox="0 0 1200 420" preserveAspectRatio="none" fill="none">
+    <defs>
+      <linearGradient id="am-spectrum">
+        <stop stop-color="#456fff"/><stop offset=".32" stop-color="#51e7ff"/>
+        <stop offset=".62" stop-color="#54bcff"/><stop offset="1" stop-color="#9372ff"/>
+      </linearGradient>
+    </defs>
+    <g stroke="url(#am-spectrum)" stroke-width=".85"></g>
+  </svg>
+  <div class="am-lockup">
+    <svg viewBox="0 0 176 108" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <defs><linearGradient id="am-metal" x2="1" y2="1">
+        <stop stop-color="#68eaff"/><stop offset=".48" stop-color="#fff"/><stop offset="1" stop-color="#7aabff"/>
+      </linearGradient></defs>
+      <path pathLength="1" stroke="url(#am-metal)" stroke-width="7" d="M12 90 L51 16 L90 90 L90 16 L126 74 L162 16 V90"/>
+      <path pathLength="1" stroke="#62deff" stroke-width="4" d="M25 65 H61"/>
+    </svg>
+    <div>Ali Mahmoudi</div>
   </div>
-</dialog>
+</div>
+<script>
+(() => {
+  const panel = document.getElementById('am-intro');
+  if (!panel || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const key = 'am.intro.v2';
+  try {
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+  } catch {}
+  const group = panel.querySelector('g');
+  for (let i = 0; i < 38; i++) {
+    const line = document.createElementNS(group.namespaceURI, 'path');
+    line.setAttribute('d', 'M0 '+(65+i*5)+' C350 '+(360-i*9)+' 370 '+(195+i*4)+' 600 '+(234+i*.7)+' S940 '+(20+i*10)+' 1200 '+(175-i*3));
+    line.setAttribute('opacity', .14 + .36*Math.pow(Math.cos(i*.17), 4));
+    group.append(line);
+  }
+  document.body.append(panel);
+  function finish() {
+    panel.remove();
+    window.removeEventListener('keydown', finish);
+    window.removeEventListener('pagehide', finish);
+  }
+  panel.onclick = finish;
+  window.addEventListener('keydown', finish);
+  window.addEventListener('pagehide', finish);
+  panel.onanimationend = event => {
+    if (event.target === panel) finish();
+  };
+  setTimeout(finish, 2900);
+  panel.hidden = false;
+})();
+</script>
 
 <div class="home-layout" markdown="1">
 
